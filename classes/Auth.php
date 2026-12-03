@@ -86,5 +86,49 @@ class Auth {
 
         return $errors;
     }
+
+    public function login(string $email, string $password) : array {
+        $errors = [];
+
+        $email = trim($email);
+
+        // 1. Έλεγχος των πεδίων αν είναι συμπληρωμένα και με σωστή μορφή
+        if (empty($email)) {
+            $errors[] = "Το email είναι υποχρεωτικό.";
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = "Το email δεν είναι έγκυρο.";
+        }
+        if (empty($password)) {
+            $errors[] = "Ο κωδικός είναι υποχρεωτικός.";
+        }
+
+        if (!empty($errors)) {
+            return $errors;
+        }
+
+        // 2. Βρίσκουμε τον χρήστη με το email
+        $stmt = $this->conn->prepare("SELECT user_id, username, password_hash, role_id FROM users WHERE email = :email");
+        $stmt->execute(['email' => $email]);
+        $user = $stmt->fetch();
+
+        // 3. Έλεγχος αν βρέθηκε χρήστης και αν ο κωδικός είναι σωστός
+        if (!$user || !password_verify($password, $user['password_hash'])) {
+            $errors[] = "Λάθος email ή κωδικός.";
+            return $errors;
+        }
+
+        // 4. Δημιουργία session
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $user['user_id'];
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['role_id'] = $user['role_id'];
+
+        return $errors;
+    }
+
+    public function logout() : void {
+        $_SESSION = [];
+        session_destroy();
+    }
 }
 ?>
