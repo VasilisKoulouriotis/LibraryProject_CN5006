@@ -1,0 +1,90 @@
+<?php
+// Διαχείριση αυθεντικοποίησης χρηστών και ελέγχου πρόσβασης
+class Auth {
+    private PDO $conn;
+
+    public function __construct(PDO $conn) {
+        $this->conn = $conn;
+    }
+
+    // Εγγράφει νέο χρήστη στη βάση δεδομένων. Μηνύματα σφάλματος σε πίνακα αν ο πίνακας είναι άδειος, τότε πέτυχε η εγγραφή
+    public function register(string $username, string $email, string $password, int $role, string $regCode) : array {
+        $errors = [];
+
+        // Αφαιρώ κενά από την αρχή και το τέλος
+        $username = trim($username);
+        $email = trim($email);
+        $regCode = trim($regCode);
+
+        // ΕΛΕΓΧΟΣ ΤΩΝ ΣΤΟΙΧΕΙΩΝ ΕΙΣΟΔΟΥ
+
+        // 1. Κενά πεδία
+        if (empty($username)) {
+            $errors[] = "Το username είναι υποχρεωτικό.";
+        }
+        if (empty($email)) {
+            $errors[] = "Το email είναι υποχρεωτικό.";
+        }
+        if (empty($password)) {
+            $errors[] = "Ο κωδικός είναι υποχρεωτικός.";
+        }
+
+        // 2. Σωστή μορφή email
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = "Το email δεν είναι έγκυρο.";
+        }
+
+        // 3. Το password να είναι τουλάχιστον 8 χαρακτήρες
+        if ($password !== '' && strlen($password) < 8) {
+            $errors[] = "Ο κωδικός πρέπει να έχει τουλάχιστον 8 χαρακτήρες.";
+        }
+
+        // 4. Ο κωδικός εγγραφής πρέπει να ταιριάζει με τον ρόλο
+        if ($role === ROLE_MEMBER) {
+            if ($regCode !== REG_CODE_MEMBER) {
+                $errors[] = "Λάθος κωδικός εγγραφής.";
+            }
+        } elseif ($role === ROLE_LIBRARIAN) {
+            if ($regCode !== REG_CODE_LIBRARIAN) {
+                $errors[] = "Λάθος κωδικός εγγραφής.";
+            }
+        } else {
+            $errors[] = "Μη έγκυρος ρόλος.";
+        }
+
+        // Αν βρέθηκε έστω ένα λάθος, σταματάμε εδώ
+        if (!empty($errors)) {
+            return $errors;
+        }
+
+        // ΕΛΕΓΧΟΣ ΣΤΗΝ ΒΑΣΗ ΔΕΔΟΜΕΝΩΝ
+
+        // Έλεγχος αν το username υπάρχει ήδη
+        $stmt = $this->conn->prepare("SELECT user_id FROM users WHERE username = :username");
+        $stmt->execute(['username' => $username]);
+        if ($stmt->fetch()) {
+            $errors[] = "Το username υπάρχει ήδη.";
+        }
+
+        // Έλεγχος αν το email υπάρχει ήδη
+        $stmt = $this->conn->prepare("SELECT email FROM users WHERE email = :email");
+        $stmt->execute(['email' => $email]);
+        if ($stmt->fetch()) {
+            $errors[] = "Το email υπάρχει ήδη.";
+        }
+
+        // ΑΠΟΘΗΚΕΥΣΗ ΣΤΗ ΒΑΣΗ
+
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $stmt = $this->conn->prepare("INSERT INTO users (username, email, password_hash, role_id) VALUES (:username, :email, :password_hash, :role_id)");
+        $stmt->execute([
+            'username' => $username,
+            'email' => $email,
+            'password_hash' => $hash,
+            'role_id' => $role
+        ]);
+
+        return $errors;
+    }
+}
+?>
