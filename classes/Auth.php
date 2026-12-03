@@ -73,6 +73,10 @@ class Auth {
             $errors[] = "Το email υπάρχει ήδη.";
         }
 
+        if (!empty($errors)) {
+            return $errors;
+        }
+        
         // ΑΠΟΘΗΚΕΥΣΗ ΣΤΗ ΒΑΣΗ
 
         $hash = password_hash($password, PASSWORD_DEFAULT);

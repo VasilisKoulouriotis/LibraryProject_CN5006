@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Ρυθμίσεις της εφαρμογής Δημοτικής Βιβλιοθήκης.
@@ -19,4 +18,7 @@ define('ROLE_LIBRARIAN', 2);
 // Κωδικοί εγγραφή χρηστών
 define('REG_CODE_MEMBER', 'MEMB2026');
 define('REG_CODE_LIBRARIAN', 'LIBR2026');
+
+// Διαδρομή της εφαρμογής στον server 
+define('APP_PATH', '/prototype/');
 ?>
