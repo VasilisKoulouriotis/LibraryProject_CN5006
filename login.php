@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Σύνδεση | Δημοτική Βιβλιοθήκη</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="auth-page">
 <main class="form-page">
     <h1>Σύνδεση</h1>
 
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </ul>
     <?php endif; ?>
 
-    <form method="post" action="login.php" id="loginForm">
+    <form method="post" action="login.php" id="loginForm" novalidate>
         <label for="email">Email</label>
         <input type="email" id="email" name="email" value="<?= htmlspecialchars($email) ?>">
 
@@ -66,5 +66,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p>Δεν έχετε λογαριασμό; <a href="register.php">Εγγραφή</a></p>
     <p><a href="index.php">← Αρχική σελίδα</a></p>
 </main>
+<script src="assets/js/validation.js"></script>
 </body>
 </html>

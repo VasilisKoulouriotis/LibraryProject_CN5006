@@ -1,5 +1,329 @@
-#map { height: 350px; }
+/* ---------- Μεταβλητές ---------- */
+:root {
+    --text: #1a1a1a;          /* κύριο κείμενο */
+    --muted: #6b6b6b;         /* δευτερεύον κείμενο */
+    --line: #e6e6e6;          /* λεπτές διαχωριστικές γραμμές */
+    --brand: #1e2b3c;         /* σκούρο μπλε: κεφαλίδα και φόντο φορμών */
+    --accent: #1f4e79;        /* links */
+    --bg: #ffffff;
+    --error: #b3261e;
+    --success: #1e6b34;
+}
+
+/* ---------- Βάση ---------- */
+* {
+    box-sizing: border-box;   /* το padding μετράει μέσα στο πλάτος */
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+main {
+    max-width: 880px;
+    margin: 0 auto;           /* κεντράρισμα */
+    padding: 0 20px;
+}
+
+h1, h2 {
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+main h1 {
+    font-size: 1.5rem;
+    margin: 32px 0 12px;
+}
+
+h2 {
+    font-size: 1.25rem;
+    margin: 0 0 16px;
+}
+
+a {
+    color: var(--accent);
+}
+
+img {
+    max-width: 100%;          /* η εικόνα δεν ξεπερνά ποτέ το πλάτος της οθόνης */
+    height: auto;
+    display: block;
+}
+
+/* ---------- Κεφαλίδα δημόσιας σελίδας (σκούρο μπλε) ---------- */
+.site-header {
+    display: flex;
+    flex-direction: column;
+    background: var(--brand);
+    color: #fff;
+    padding: 20px 20px 56px;
+}
+
+.site-header h1 {
+    order: 2;                 /* ο τίτλος εμφανίζεται κάτω από το μενού */
+    font-size: 1.9rem;
+    margin: 48px 0 8px;
+}
+
+.site-header .tagline {
+    order: 3;
+    margin: 0;
+    font-size: 1.05rem;
+    opacity: 0.9;
+}
+
+/* ---------- Μενού (δημόσιο και συνδεδεμένου χρήστη) ---------- */
+.site-header nav,
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;          /* στο κινητό ό,τι δεν χωράει πάει σε νέα γραμμή */
+    gap: 16px;
+    align-items: center;
+}
+
+.site-header nav a,
+.main-nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.site-header nav a:hover,
+.main-nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* Το μενού της αρχικής: λευκό κείμενο, στοιχισμένο δεξιά */
+.site-header nav {
+    order: 1;
+    justify-content: flex-end;
+}
+
+.site-header nav a {
+    color: #fff;
+}
+
+.site-header nav a:hover {
+    color: #fff;
+}
+
+/* Το τελευταίο link του δημόσιου μενού (Εγγραφή) ως κουμπί */
+.site-header nav a:last-child {
+    padding: 6px 14px;
+    border: 1px solid #fff;
+    border-radius: 4px;
+}
+
+.main-nav {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.main-nav span {
+    width: 100%;              /* στο κινητό το «Καλώς ήρθες» σε δική του γραμμή */
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- Ενότητες ---------- */
+section {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+section p {
+    margin: 0 0 16px;
+}
+
+/* Εικόνες: μία στήλη στο κινητό, δύο δίπλα-δίπλα σε μεγαλύτερη οθόνη */
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;      /* όλες οι εικόνες στο ίδιο σχήμα */
+    object-fit: cover;        /* γεμίζουν το πλαίσιο χωρίς να παραμορφώνονται */
+    border-radius: 4px;
+}
+
+/* Ωράριο */
+.hours {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+}
 
 .hours td {
-    padding: 4px 16px 4px 0;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.hours td:last-child {
+    text-align: right;
+    color: var(--muted);
+}
+
+#map {
+    height: 300px;            /* χωρίς ύψος ο χάρτης δεν φαίνεται */
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+footer {
+    text-align: center;
+    padding: 24px 20px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Σελίδες σύνδεσης / εγγραφής: σκούρο φόντο και λευκή κάρτα ----------
+   body:has(.form-page) = το body μιας σελίδας που περιέχει φόρμα (.form-page) */
+body:has(.form-page) {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;      /* η κάρτα στο κέντρο, κάθετα */
+    justify-content: center;  /* και οριζόντια */
+    padding: 20px;
+    background: var(--brand);
+}
+
+body:has(.form-page) .form-page {
+    width: 100%;
+    margin: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Φόρμες (εγγραφή / σύνδεση) ---------- */
+.form-page {
+    max-width: 400px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+.form-page h1 {
+    font-size: 1.5rem;
+    margin: 0 0 24px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;   /* κάθε πεδίο κάτω από το προηγούμενο */
+    gap: 6px;
+    margin-bottom: 24px;
+}
+
+label {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+input,
+select {
+    padding: 10px 12px;
+    font-size: 1rem;          /* 16px: στο iPhone δεν κάνει αυτόματο zoom */
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #fff;
+    background: var(--brand);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--accent);
+}
+
+.form-page p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+/* ---------- Μηνύματα ---------- */
+.errors,
+.success {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    border-left: 3px solid;
+    border-radius: 0 4px 4px 0;
+    list-style: none;         /* χωρίς κουκκίδες */
+}
+
+.errors {
+    color: var(--error);
+    border-color: var(--error);
+    background: #fdf3f2;
+}
+
+.success {
+    color: var(--success);
+    border-color: var(--success);
+    background: #f1f8f3;
+}
+
+/* Tablet και desktop */
+@media (min-width: 768px) {
+    .site-header {
+        /* το κείμενο ευθυγραμμίζεται με το περιεχόμενο της σελίδας (880px) */
+        padding: 24px max(20px, calc((100% - 840px) / 2)) 96px;
+    }
+
+    .site-header h1 {
+        font-size: 2.6rem;
+        margin-top: 80px;
+    }
+
+    body:has(.form-page) .form-page {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .main-nav span {
+        width: auto;                       /* το «Καλώς ήρθες» στην ίδια γραμμή */
+        margin-right: auto;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;    /* δύο εικόνες δίπλα-δίπλα */
+    }
+
+    #map {
+        height: 380px;
+    }
 }
