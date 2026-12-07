@@ -1,6 +1,9 @@
 <?php
 
-// Κλάση για τη διαχείριση της σύνδεσης με τη βάση δεδομένων MySQL μέσω PDO
+/**
+ * Κλάση για τη σύνδεση με τη βάση δεδομένων MySQL/MariaDB μέσω PDO.
+ * Τα στοιχεία σύνδεσης έρχονται από το config/config.php.
+ */
 class Database {
     private string $host = DB_HOST;
     private string $user = DB_USER;
@@ -9,12 +12,20 @@ class Database {
     private string $charset = DB_CHARSET;
     private ?PDO $conn;
 
-    // Κατασκευαστής που καλεί τη μέθοδο σύνδεσης με τη βάση δεδομένων
+    /**
+     * Δημιουργεί το αντικείμενο και ανοίγει αμέσως τη σύνδεση με τη βάση.
+     */
     public function __construct() {
         $this->connect();
     }
 
-    // Μέθοδος για τη σύνδεση με τη βάση δεδομένων μέσω PDO
+    /**
+     * Ανοίγει τη σύνδεση PDO με ERRMODE_EXCEPTION.
+     * Σε αποτυχία καταγράφει το σφάλμα στο log και εμφανίζει
+     * γενικό μήνυμα χωρίς τεχνικές λεπτομέρειες.
+     *
+     * @return void
+     */
     private function connect() {
         $this->conn = null;
         try {
@@ -27,7 +38,11 @@ class Database {
         }
     }
 
-    // Μέθοδος για την επιστροφή της τρέχουσας σύνδεσης με τη βάση δεδομένων ή null αν δεν υπάρχει σύνδεση
+    /**
+     * Επιστρέφει τη σύνδεση PDO για χρήση από άλλες κλάσεις και σελίδες.
+     *
+     * @return PDO
+     */
     public function getConnection() {
         return $this->conn;
     }

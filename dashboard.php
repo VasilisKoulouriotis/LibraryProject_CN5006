@@ -1,5 +1,7 @@
 <?php
-// Κοινό dashboard για μέλη και βιβλιοθηκονόμους.
+/**
+ * Κοινό dashboard για μέλη και βιβλιοθηκονόμους (μόνο για συνδεδεμένους).
+ */
 
 require_once 'includes/auth_guard.php';
 requireLogin();

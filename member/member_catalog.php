@@ -1,5 +1,7 @@
 <?php
-// Κατάλογος βιβλίων (μέλος)
+/**
+ * Κατάλογος βιβλίων (μέλος). Placeholder, υλοποιείται στο Β΄ Μέρος.
+ */
 
 require_once __DIR__ . '/../includes/auth_guard.php';
 requireRole(ROLE_MEMBER);

@@ -1,13 +1,30 @@
 <?php
-// Διαχείριση αυθεντικοποίησης χρηστών και ελέγχου πρόσβασης
+/**
+ * Διαχείριση εγγραφής, σύνδεσης και αποσύνδεσης χρηστών.
+ */
 class Auth {
+    /** @var PDO Η σύνδεση με τη βάση δεδομένων */
     private PDO $conn;
 
+    /**
+     * @param PDO $conn Η σύνδεση με τη βάση (από Database::getConnection())
+     */
     public function __construct(PDO $conn) {
         $this->conn = $conn;
     }
 
-    // Εγγράφει νέο χρήστη στη βάση δεδομένων. Μηνύματα σφάλματος σε πίνακα αν ο πίνακας είναι άδειος, τότε πέτυχε η εγγραφή
+    /**
+     * Εγγράφει νέο χρήστη στη βάση δεδομένων.
+     * Ελέγχει τα πεδία, τον κωδικό εγγραφής ανάλογα με τον ρόλο και
+     * αν υπάρχει ήδη το username ή το email. Ο κωδικός αποθηκεύεται ως hash.
+     *
+     * @param string $username Όνομα χρήστη
+     * @param string $email    Email χρήστη
+     * @param string $password Κωδικός (τουλάχιστον 8 χαρακτήρες)
+     * @param int    $role     ROLE_MEMBER ή ROLE_LIBRARIAN
+     * @param string $regCode  Κωδικός εγγραφής του ρόλου
+     * @return array Μηνύματα σφάλματος (κενός πίνακας = επιτυχής εγγραφή)
+     */
     public function register(string $username, string $email, string $password, int $role, string $regCode) : array {
         $errors = [];
 
@@ -91,6 +108,15 @@ class Auth {
         return $errors;
     }
 
+    /**
+     * Συνδέει χρήστη με email και κωδικό.
+     * Ελέγχει τον κωδικό με password_verify() και, αν είναι σωστός,
+     * αποθηκεύει στο session τα user_id, username και role_id.
+     *
+     * @param string $email    Email χρήστη
+     * @param string $password Κωδικός χρήστη
+     * @return array Μηνύματα σφάλματος (κενός πίνακας = επιτυχής σύνδεση)
+     */
     public function login(string $email, string $password) : array {
         $errors = [];
 
@@ -130,6 +156,11 @@ class Auth {
         return $errors;
     }
 
+    /**
+     * Αποσυνδέει τον χρήστη: αδειάζει και καταστρέφει το session.
+     *
+     * @return void
+     */
     public function logout() : void {
         $_SESSION = [];
         session_destroy();

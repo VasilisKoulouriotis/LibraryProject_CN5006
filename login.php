@@ -1,5 +1,7 @@
 <?php
-// Σελίδα σύνδεσης χρηστών
+/**
+ * Σελίδα σύνδεσης χρήστη με email και κωδικό.
+ */
 session_start();
 
 require_once 'classes/Auth.php';
