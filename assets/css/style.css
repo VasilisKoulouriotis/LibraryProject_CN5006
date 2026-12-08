@@ -251,6 +251,17 @@ select:focus {
     border-color: var(--accent);
 }
 
+/* Πεδίο με λάθος (έλεγχος JavaScript): κόκκινο περίγραμμα και μήνυμα από κάτω */
+input[aria-invalid="true"],
+input[aria-invalid="true"]:focus {
+    border-color: var(--error);
+}
+
+.field-error {
+    color: var(--error);
+    font-size: 0.85rem;
+}
+
 button {
     margin-top: 20px;
     padding: 12px;

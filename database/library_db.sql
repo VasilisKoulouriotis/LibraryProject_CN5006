@@ -21,6 +21,17 @@ SET time_zone = "+00:00";
 -- Database: `library`
 --
 
+CREATE DATABASE IF NOT EXISTS `library` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `library`;
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS `loans`;
+DROP TABLE IF EXISTS `reservations`;
+DROP TABLE IF EXISTS `books`;
+DROP TABLE IF EXISTS `users`;
+DROP TABLE IF EXISTS `roles`;
+
 -- --------------------------------------------------------
 
 --
@@ -135,6 +146,15 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
+-- Dumping data for table `users`
+-- Λογαριασμοί επίδειξης (κωδικός και για τους δύο: Demo#2026)
+--
+
+INSERT INTO `users` (`user_id`, `username`, `email`, `password_hash`, `role_id`) VALUES
+(1, 'member', 'member@example.com', '$2y$10$sAPu1F3aEDNz8qtF7f2RQOFGoF/l53zm1ln4jnPPqtgIN/2ERJFfi', 1),
+(2, 'librarian', 'librarian@example.com', '$2y$10$WNSoNmuntlOOHwsZYKCD0udnZd/7JMkYABPsyh7b1aR.JrTN7iR1K', 2);
+
+--
 -- Indexes for dumped tables
 --
 
@@ -213,7 +233,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables
@@ -239,6 +259,7 @@ ALTER TABLE `reservations`
 --
 ALTER TABLE `users`
   ADD CONSTRAINT `fk_users_role` FOREIGN KEY (`role_id`) REFERENCES `roles` (`role_id`) ON UPDATE CASCADE;
+SET FOREIGN_KEY_CHECKS = 1;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

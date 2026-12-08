@@ -3,8 +3,8 @@
  * Δημόσια αρχική σελίδα: πληροφορίες, ωράριο και χάρτης της βιβλιοθήκης.
  */
 
-session_start();
 require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/includes/session.php';
 
 $isLoggedIn = isset($_SESSION['user_id']);
 ?>

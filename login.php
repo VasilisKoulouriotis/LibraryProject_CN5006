@@ -2,11 +2,10 @@
 /**
  * Σελίδα σύνδεσης χρήστη με email και κωδικό.
  */
-session_start();
-
-require_once 'classes/Auth.php';
-require_once 'classes/Database.php';
-require_once 'config/config.php';
+require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/classes/Database.php';
+require_once __DIR__ . '/classes/Auth.php';
+require_once __DIR__ . '/includes/session.php';
 
 if (isset($_SESSION['user_id'])) {
     header('Location: dashboard.php');
@@ -20,9 +19,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
 
-    $db = new Database();
-    $auth = new Auth($db->getConnection());
-    $errors = $auth->login($email, $password);
+    // Έλεγχος CSRF token πριν από οποιαδήποτε επεξεργασία
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
+        $errors[] = "Η φόρμα έληξε. Παρακαλώ δοκιμάστε ξανά.";
+    } else {
+        $db = new Database();
+        $auth = new Auth($db->getConnection());
+        $errors = $auth->login($email, $password);
+    }
 
     if (empty($errors)) {
         header('Location: dashboard.php');
@@ -56,11 +60,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="post" action="login.php" id="loginForm" novalidate>
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken()) ?>">
+
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" value="<?= htmlspecialchars($email) ?>">
+        <input type="email" id="email" name="email" value="<?= htmlspecialchars($email) ?>"
+               required autocomplete="email">
 
         <label for="password">Κωδικός</label>
-        <input type="password" id="password" name="password">
+        <input type="password" id="password" name="password"
+               required autocomplete="current-password">
 
         <button type="submit">Σύνδεση</button>
     </form>
