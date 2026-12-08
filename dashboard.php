@@ -12,5 +12,5 @@ $roleName = ($_SESSION['role_id'] === ROLE_LIBRARIAN) ? 'Βιβλιοθηκον�
 require __DIR__ . '/includes/header.php';
 ?>
 <h1>Dashboard</h1>
-<p>Είστε συνδεδεμένος ως <strong><?= $roleName ?></strong>. Επιλέξτε μια λειτουργία από το μενού.</p>
+<p>Είστε συνδεδεμένος ως <strong><?= htmlspecialchars($roleName) ?></strong>. Επιλέξτε μια λειτουργία από το μενού.</p>
 <?php require __DIR__ . '/includes/footer.php'; ?>
